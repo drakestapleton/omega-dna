@@ -1,0 +1,279 @@
+{
+  "schema": "omega-dna.bench.v1",
+  "evidence_class": "MEASURED_DGX_SPARK_GRACE_A64",
+  "timestamp_utc": "2026-11-27T00:37:03Z",
+  "environment": {
+    "uname": "Linux spark-b87b 7.0.0-1019-nvidia #19~24.04.2-Ubuntu SMP PREEMPT_DYNAMIC Sun Sep  6 18:35:11 UTC 2 aarch64 aarch64 aarch64 GNU/Linux",
+    "cpu_pin": "taskset -c 16 (Cortex-X925 @ 3.9 GHz)",
+    "cpu16_lscpu": "CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE    MAXMHZ    MINMHZ       MHZ\n 16    0      0    6 16:16:16:1       yes 3900.0000 1378.0000 3900.0000",
+    "omc_path": "~/canon/omega-mv/seed/out/omc",
+    "omc_sha256": "28fca13d44054e26f78c33d1753fd5c005d08e9144d95985c90bd75b60885072",
+    "sha256_om_sha256": "d1493267d0c2e5f574c0a5634e81e122b17322ac05f67b3b3a8034bc39097c5e",
+    "gcc_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "python_version": "Python 3.12.3",
+    "gpu_touched": false
+  },
+  "workload": {
+    "ref_bp": 65536,
+    "reads": 102400,
+    "read_bp": 128,
+    "total_bp": 13107200,
+    "loci": 1024,
+    "locus_bp": 64,
+    "reads_per_locus": 100,
+    "dirty_cohorts": 51,
+    "dirty_cohort_pct": 4.98,
+    "dirty_loci_touched_with_overlap": 53,
+    "dirty_loci_touched_pct": 5.18,
+    "delta_merkle_internal_nodes": 59,
+    "delta_sha256_ops": 112,
+    "full_sha256_ops": 2047,
+    "sha256_reduction_x": 18.28,
+    "kmer_k": 16,
+    "scoring": {
+      "match": 2,
+      "mismatch": -4,
+      "gap": -6,
+      "sw_band": "+/-4",
+      "myers_bits": 128
+    }
+  },
+  "binary_footprint": {
+    "omega_dna_static_bytes": 31936,
+    "omega_dna_static_kb": 31.19,
+    "omega_dna_sha256": "20020c763db0aa3b165e16f2c517473706567b187ff2d24ad08be3d566c75460",
+    "dna_gate_static_bytes": 32360,
+    "dna_gate_static_kb": 31.6,
+    "dna_gate_sha256": "1d3e40168a01e2d4cd440ac3844fa929c6480f7bda60141a6ca29962ecfadd9a",
+    "c_ref_dynamic_bytes": 72056,
+    "c_ref_dynamic_kb": 70.37,
+    "c_ref_dynamic_sha256": "42dccb881d7a4c16792988760060ec15d268d2cb6872c9a322931ed3822d549b",
+    "c_ref_static_bytes": 706792,
+    "c_ref_static_kb": 690.23,
+    "glibc_so_bytes": 1722920,
+    "python3_bin_bytes": 7845048,
+    "static_size_ratio_c_over_om2": 22.13
+  },
+  "gate_verification": {
+    "verdict": "PASS",
+    "gates_passed": 8,
+    "gates_total": 8,
+    "raw_output": [
+      "PASS gate1_invalid_nucleotide_refusal",
+      "PASS gate2_truncated_read_refusal",
+      "PASS gate3_2bit_pack_roundtrip",
+      "PASS gate4_swar_word_mismatch_exact",
+      "PASS gate5_myers128_and_banded_sw",
+      "PASS gate6_nist_fips180_4_sha256",
+      "PASS gate7_delta_5pct_bit_exact_parity",
+      "PASS gate8_1base_clinical_tamper_detection",
+      "DNA_GATE_ALL_PASS 8/8"
+    ]
+  },
+  "parity_verification": {
+    "verdict": "PASS",
+    "three_way_bit_exact": true,
+    "keys_verified": 24,
+    "mapped_reads": 102397,
+    "unmapped_reads": 3,
+    "fastpath_2bit_reads": 99950,
+    "gapped_myers_sw_reads": 2447,
+    "snps_called": 250,
+    "snps_het": 110,
+    "snps_hom_alt": 140,
+    "score_sum": 25369262,
+    "root_init": "deff0d718f806b8e115e9098053f05bcdce8afa9ed293fa27e07953f1e8327c6",
+    "root_delta": "dfcd7f083cdb3169a675555671d7435174c5ddd6efbdc1a28fd7cf8fe0cbc096",
+    "root_full_post": "dfcd7f083cdb3169a675555671d7435174c5ddd6efbdc1a28fd7cf8fe0cbc096",
+    "variants_sha256": "3d41a808b2633b39177700ad879b0df92e9b285a56f238dc29bdc5ce881f952e",
+    "delta_vs_full_pileup_mismatch": 0,
+    "delta_vs_full_call_mismatch": 0,
+    "delta_vs_full_root_mismatch": 0
+  },
+  "benchmarks_cpu16": {
+    "om2": {
+      "INDEX_NS_runs": [
+        285026,
+        292594,
+        294386
+      ],
+      "INDEX_NS_median": 292594,
+      "INDEX_NS_min": 285026,
+      "FULL_AVG_NS_runs": [
+        121263094,
+        121377899,
+        121257349
+      ],
+      "FULL_AVG_NS_median": 121263094,
+      "FULL_AVG_NS_min": 121257349,
+      "DELTA_AVG_NS_runs": [
+        6721536,
+        6828621,
+        6806983
+      ],
+      "DELTA_AVG_NS_median": 6806983,
+      "DELTA_AVG_NS_min": 6721536,
+      "FULL_ALIGN_CALL_AVG_NS_runs": [
+        30914083,
+        30958506,
+        30941802
+      ],
+      "FULL_ALIGN_CALL_AVG_NS_median": 30941802,
+      "FULL_ALIGN_CALL_AVG_NS_min": 30914083,
+      "FULL_MERKLE_AVG_NS_runs": [
+        90348310,
+        90418501,
+        90314773
+      ],
+      "FULL_MERKLE_AVG_NS_median": 90348310,
+      "FULL_MERKLE_AVG_NS_min": 90314773,
+      "DELTA_ALIGN_CALL_AVG_NS_runs": [
+        2000527,
+        2098604,
+        2078047
+      ],
+      "DELTA_ALIGN_CALL_AVG_NS_median": 2078047,
+      "DELTA_ALIGN_CALL_AVG_NS_min": 2000527,
+      "DELTA_MERKLE_AVG_NS_runs": [
+        4720496,
+        4729415,
+        4728497
+      ],
+      "DELTA_MERKLE_AVG_NS_median": 4728497,
+      "DELTA_MERKLE_AVG_NS_min": 4720496,
+      "full_reads_per_sec": 844444.9,
+      "full_mbp_per_sec": 108.09,
+      "align_call_reads_per_sec": 3309438.8,
+      "align_call_mbp_per_sec": 423.61,
+      "delta_effective_reads_per_sec": 15043375.3,
+      "delta_dirty_reads_per_sec": 749230.6,
+      "delta_vs_own_full_speedup": 17.81
+    },
+    "c_gcc_o3_native": {
+      "INDEX_NS_runs": [
+        204961,
+        209537,
+        209042
+      ],
+      "INDEX_NS_median": 209042,
+      "INDEX_NS_min": 204961,
+      "FULL_AVG_NS_runs": [
+        36522167,
+        36593259,
+        36371447
+      ],
+      "FULL_AVG_NS_median": 36522167,
+      "FULL_AVG_NS_min": 36371447,
+      "DELTA_AVG_NS_runs": [
+        2165741,
+        2213585,
+        2146806
+      ],
+      "DELTA_AVG_NS_median": 2165741,
+      "DELTA_AVG_NS_min": 2146806,
+      "FULL_ALIGN_CALL_AVG_NS_runs": [
+        11796880,
+        11839396,
+        11686495
+      ],
+      "FULL_ALIGN_CALL_AVG_NS_median": 11796880,
+      "FULL_ALIGN_CALL_AVG_NS_min": 11686495,
+      "FULL_MERKLE_AVG_NS_runs": [
+        24725187,
+        24753773,
+        24684829
+      ],
+      "FULL_MERKLE_AVG_NS_median": 24725187,
+      "FULL_MERKLE_AVG_NS_min": 24684829,
+      "DELTA_ALIGN_CALL_AVG_NS_runs": [
+        884691,
+        931264,
+        866214
+      ],
+      "DELTA_ALIGN_CALL_AVG_NS_median": 884691,
+      "DELTA_ALIGN_CALL_AVG_NS_min": 866214,
+      "DELTA_MERKLE_AVG_NS_runs": [
+        1280969,
+        1282269,
+        1280538
+      ],
+      "DELTA_MERKLE_AVG_NS_median": 1280969,
+      "DELTA_MERKLE_AVG_NS_min": 1280538,
+      "full_reads_per_sec": 2803776.7,
+      "full_mbp_per_sec": 358.88,
+      "align_call_reads_per_sec": 8680261.2,
+      "align_call_mbp_per_sec": 1111.07,
+      "delta_effective_reads_per_sec": 47281738.7,
+      "delta_dirty_reads_per_sec": 2354852.2,
+      "delta_vs_own_full_speedup": 16.86
+    },
+    "python3": {
+      "INDEX_NS_runs": [
+        15832249,
+        15769561,
+        15410231
+      ],
+      "INDEX_NS_median": 15769561,
+      "INDEX_NS_min": 15410231,
+      "FULL_AVG_NS_runs": [
+        1912806507,
+        1911733769,
+        1908866601
+      ],
+      "FULL_AVG_NS_median": 1911733769,
+      "FULL_AVG_NS_min": 1908866601,
+      "DELTA_AVG_NS_runs": [
+        133188908,
+        133398735,
+        133319728
+      ],
+      "DELTA_AVG_NS_median": 133319728,
+      "DELTA_AVG_NS_min": 133188908,
+      "FULL_ALIGN_CALL_AVG_NS_runs": [
+        1892545488,
+        1891630383,
+        1888698942
+      ],
+      "FULL_ALIGN_CALL_AVG_NS_median": 1891630383,
+      "FULL_ALIGN_CALL_AVG_NS_min": 1888698942,
+      "FULL_MERKLE_AVG_NS_runs": [
+        20255099,
+        20099098,
+        20161755
+      ],
+      "FULL_MERKLE_AVG_NS_median": 20161755,
+      "FULL_MERKLE_AVG_NS_min": 20099098,
+      "DELTA_ALIGN_CALL_AVG_NS_runs": [
+        132032643,
+        132246055,
+        132170199
+      ],
+      "DELTA_ALIGN_CALL_AVG_NS_median": 132170199,
+      "DELTA_ALIGN_CALL_AVG_NS_min": 132032643,
+      "DELTA_MERKLE_AVG_NS_runs": [
+        1153705,
+        1149736,
+        1146601
+      ],
+      "DELTA_MERKLE_AVG_NS_median": 1149736,
+      "DELTA_MERKLE_AVG_NS_min": 1146601,
+      "full_reads_per_sec": 53563.9,
+      "full_mbp_per_sec": 6.86,
+      "align_call_reads_per_sec": 54133.2,
+      "align_call_mbp_per_sec": 6.93,
+      "delta_effective_reads_per_sec": 768078.4,
+      "delta_dirty_reads_per_sec": 38253.9,
+      "delta_vs_own_full_speedup": 14.34
+    },
+    "ratios": {
+      "om2_delta_vs_om2_full_x": 17.81,
+      "om2_delta_vs_c_full_x": 5.37,
+      "om2_delta_vs_py3_full_x": 280.85,
+      "om2_full_vs_py3_full_x": 15.77,
+      "om2_align_call_vs_py3_align_call_x": 61.14,
+      "c_full_vs_om2_full_x": 3.32,
+      "c_align_call_vs_om2_align_call_x": 2.62,
+      "c_delta_vs_om2_delta_x": 3.14
+    }
+  }
+}
