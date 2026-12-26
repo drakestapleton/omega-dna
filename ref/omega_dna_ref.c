@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: Apache-2.0
+/* SPDX-License-Identifier: MIT
  * ref/omega_dna_ref.c: Exact bit-for-bit C99 reference implementation of omega-dna
  * for head-to-head benchmarking (gcc -O3 -mcpu=native) and clinical variant +
  * FIPS 180-4 SHA-256 Merkle Chain-of-Custody parity verification.

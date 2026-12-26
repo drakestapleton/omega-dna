@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # ref/omega_dna_ref.py: Exact bit-for-bit Python 3 reference baseline of omega-dna
 # using standard-library hashlib.sha256 (OpenSSL C-backed) for honest comparison.
 

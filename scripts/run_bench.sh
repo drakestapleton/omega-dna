@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Build, gate-verify, and run head-to-head CPU-16 benchmarks for omega-dna on DGX Spark.
 set -euo pipefail
 
